@@ -496,8 +496,32 @@ summary {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
+  padding: 8px 4px;
+  background: #f6f3ff;
+  border-radius: 12px;
   font: 16px monospace;
+}
+.keygrid b {
+  color: #24234d;
+  font-size: 19px;
+}
+.keygrid i {
+  font-style: normal;
+  font-size: 12px;
+  color: #a99bd0;
+}
+.keygrid .coded {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #7052df;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
 }
 h2 {
   overflow-wrap: anywhere;
@@ -642,4 +666,12 @@ footer {
   font-size: 17px;
   font-weight: bold;
   vertical-align: middle;
+}
+/* Pigpen symbols are made of lines, so a filled chip would blur into them. */
+.keygrid .coded:has(svg) {
+  background: #fff;
+  color: #7052df;
+}
+#hintText {
+  margin-bottom: 20px;
 }

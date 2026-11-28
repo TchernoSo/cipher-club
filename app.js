@@ -214,7 +214,7 @@ function start() {
   $("hint").disabled = false;
   setKeyVisible(false);
   $("key").innerHTML =
-    '<h2>Your code key</h2><p class="helper">Letter on top. Its code underneath.' +
+    '<h2>Your code key</h2><p class="helper">Letter on top. Its code underneath, in purple.' +
     (round.cipher === "pigpen"
       ? " Pigpen has different versions. Use this key for this game."
       : "") +
@@ -224,9 +224,9 @@ function start() {
         (ch) =>
           "<div><b>" +
           ch +
-          "</b>" +
+          '</b><i aria-hidden="true">↓</i><span class="coded">' +
           (round.cipher === "pigpen" ? pig(ch) : encode(ch, round.cipher, round.shift)) +
-          "</div>",
+          "</span></div>",
       )
       .join("") +
     "</div>";
