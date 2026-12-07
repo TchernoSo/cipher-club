@@ -219,11 +219,12 @@ function start() {
       ? " Pigpen has different versions. Use this key for this game."
       : "") +
     '</p><div class="keygrid">' +
-    // Letter codes are listed A–Z by code letter, so the one in the message is easy to look up.
+    // Code on top, real alphabet A–Z along the bottom.
     [...ABC]
-      .map((ch) =>
-        round.cipher === "pigpen" ? [pig(ch), ch] : [ch, decode(ch, round.cipher, round.shift)],
-      )
+      .map((ch) => [
+        round.cipher === "pigpen" ? pig(ch) : encode(ch, round.cipher, round.shift),
+        ch,
+      ])
       .map(
         ([code, plain]) =>
           '<div><span class="coded">' +
