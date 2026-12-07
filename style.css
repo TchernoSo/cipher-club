@@ -675,3 +675,44 @@ footer {
 #hintText {
   margin-bottom: 20px;
 }
+/* Wide screens (tablets in landscape, desktops): key sits beside the puzzle and stays in view. */
+@media (min-width: 900px) {
+  #play.withkey {
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 28px;
+    align-items: start;
+  }
+  #play.withkey #key {
+    position: sticky;
+    top: 12px;
+    margin: 0;
+    padding: 18px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+  }
+  #play.withkey #key h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+  #play.withkey #key .helper {
+    margin: 4px 0 12px;
+  }
+  #play.withkey .keygrid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  #play.withkey .keygrid div {
+    padding: 5px 2px;
+    gap: 2px;
+  }
+  #play.withkey .keygrid .coded {
+    min-width: 30px;
+    height: 30px;
+  }
+  #play.withkey .keygrid svg {
+    width: 24px;
+    height: 24px;
+  }
+}

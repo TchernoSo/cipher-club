@@ -214,19 +214,23 @@ function start() {
   $("hint").disabled = false;
   setKeyVisible(false);
   $("key").innerHTML =
-    '<h2>Your code key</h2><p class="helper">Letter on top. Its code underneath, in purple.' +
+    '<h2>Your code key</h2><p class="helper">Find the purple code. The real letter is underneath.' +
     (round.cipher === "pigpen"
       ? " Pigpen has different versions. Use this key for this game."
       : "") +
     '</p><div class="keygrid">' +
+    // Letter codes are listed A–Z by code letter, so the one in the message is easy to look up.
     [...ABC]
+      .map((ch) =>
+        round.cipher === "pigpen" ? [pig(ch), ch] : [ch, decode(ch, round.cipher, round.shift)],
+      )
       .map(
-        (ch) =>
-          "<div><b>" +
-          ch +
-          '</b><i aria-hidden="true">↓</i><span class="coded">' +
-          (round.cipher === "pigpen" ? pig(ch) : encode(ch, round.cipher, round.shift)) +
-          "</span></div>",
+        ([code, plain]) =>
+          '<div><span class="coded">' +
+          code +
+          '</span><i aria-hidden="true">↓</i><b>' +
+          plain +
+          "</b></div>",
       )
       .join("") +
     "</div>";
@@ -258,6 +262,7 @@ $("form").onsubmit = (e) => {
 
 function setKeyVisible(visible) {
   $("key").classList.toggle("hidden", !visible);
+  $("play").classList.toggle("withkey", visible);
   $("keyButton").textContent = visible ? "🗝 Hide code key" : "🗝 Show code key";
   $("keyButton").setAttribute("aria-expanded", visible);
 }
